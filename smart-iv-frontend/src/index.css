@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small extra styles */
+html, body, #root { height: 100%; }
+.bg-panel { background: linear-gradient(180deg,#0b0f14,#071018); }

@@ -1,0 +1,86 @@
+# -----------------------------
+# Node.js (Backend & Frontend)
+# -----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Build output
+dist/
+build/
+.cache/
+tmp/
+temp/
+
+
+
+# Vite cache
+.vite/
+
+# Logs
+logs/
+*.log
+*.csv
+
+# -----------------------------
+# Frontend Specific (React + Vite)
+# -----------------------------
+*.DS_Store
+*.swo
+*.swp
+
+# Editor dirs
+.vscode/
+.idea/
+*.iml
+
+# Coverage reports
+coverage/
+
+# -----------------------------
+# Arduino / ESP32 Firmware
+# -----------------------------
+# Arduino build folders
+*.bin
+*.elf
+*.hex
+
+# VSCode Arduino extension
+.vscode/arduino.json
+.vscode/c_cpp_properties.json
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Arduino libraries folder (optional)
+esp32/lib/
+
+# -----------------------------
+# System Files (Windows + macOS)
+# -----------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------
+# Misc
+# -----------------------------
+*.bak
+*.tmp
+*.log
+*.rej
+__MACOSX/
