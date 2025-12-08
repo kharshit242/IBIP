@@ -53,14 +53,36 @@ wss.on('connection', (ws, req) => {
       return;
     }
 
-    // Command from UI -> forward to device
+    // Command from UI -> forward to device (with ack back to UI)
     if (data.type === 'command' && data.deviceId) {
       const dev = devices.get(data.deviceId);
       if (dev && dev.readyState === WebSocket.OPEN) {
         dev.send(JSON.stringify(data));
         console.log(`Forwarded command to ${data.deviceId}: ${data.command}`);
+        // ack back to sender (success)
+        try {
+          ws.send(JSON.stringify({
+            type: 'ack',
+            ok: true,
+            deviceId: data.deviceId,
+            command: data.command
+          }));
+        } catch (err) {
+          console.warn('Failed to send ack to UI:', err && err.message);
+        }
       } else {
         console.warn(`Device not connected: ${data.deviceId}`);
+        // tell UI device offline
+        try {
+          ws.send(JSON.stringify({
+            type: 'ack',
+            ok: false,
+            error: 'DEVICE_OFFLINE',
+            deviceId: data.deviceId
+          }));
+        } catch (err) {
+          console.warn('Failed to send offline ack to UI:', err && err.message);
+        }
       }
       return;
     }
